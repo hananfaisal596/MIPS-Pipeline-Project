@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MIPS Pipeline Hazard Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <span class="brand-icon">M</span>
+            <div>
+                <h1>MIPS Simulator</h1>
+                <p>Computer Architecture Project</p>
+            </div>
+        </div>
+
+        <span class="status">● System Ready</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">PROJECT</p>
+
+            <h2>MIPS Pipeline Hazard Simulator</h2>
+
+            <p>
+                Visualize instruction execution, detect data hazards,
+                and understand forwarding techniques.
+            </p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Instructions</span>
+                <h3 id="instructionCount">4</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>Clock Cycles</span>
+                <h3 id="cycleCount">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>Stalls</span>
+                <h3 id="stallCount">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <span>Forwarding</span>
+                <h3 id="forwardingCount">0</h3>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Pipeline Configuration</h2>
+                    <p>Choose your simulation settings.</p>
+                </div>
+            </div>
+
+            <div class="controls">
+
+                <div class="field">
+                    <label for="mode">Simulation Mode</label>
+
+                    <select id="mode">
+                        <option value="forwarding">
+                            With Forwarding
+                        </option>
+
+                        <option value="no-forwarding">
+                            Without Forwarding
+                        </option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="instructionSet">
+                        Instruction Set
+                    </label>
+
+                    <select id="instructionSet">
+                        <option value="example">Default Example</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button id="runBtn" class="primary-btn">
+                    Run Simulation
+                </button>
+
+                <button id="resetBtn" class="secondary-btn">
+                    Reset
+                </button>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Instruction Pipeline</h2>
+                    <p>Five-stage MIPS pipeline architecture.</p>
+                </div>
+            </div>
+
+            <div class="pipeline-stages">
+
+                <div class="stage">IF <small>Fetch</small></div>
+                <div class="stage">ID <small>Decode</small></div>
+                <div class="stage">EX <small>Execute</small></div>
+                <div class="stage">MEM <small>Memory</small></div>
+                <div class="stage">WB <small>Write Back</small></div>
+
+            </div>
+
+            <div class="table-wrapper">
+                <table id="pipelineTable">
+                    <thead>
+                        <tr>
+                            <th>Instruction</th>
+                            <th>Pipeline Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="pipelineBody">
+                        <tr>
+                            <td colspan="2">
+                                Run simulation to view pipeline execution.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Hazard Analysis</h2>
+                    <p>Detected dependencies and forwarding paths.</p>
+                </div>
+            </div>
+
+            <div id="hazardResults" class="empty-state">
+                No simulation data available.
+            </div>
+
+        </section>
+
+        <!-- PERFORMANCE COMPARISON -->
+
+<section class="panel" id="performanceModule">
+
+    <div class="section-heading">
+        <div>
+            <h2>Performance Comparison</h2>
+            <p>
+                Analyze the impact of forwarding on pipeline performance.
+            </p>
+        </div>
+    </div>
+
+    <div id="performanceResults" class="empty-state">
+        Run simulation to view performance comparison.
+    </div>
+
+</section>
+
+<!-- END PERFORMANCE COMPARISON -->
+
+<!-- BRANCH DELAY SLOT SIMULATOR -->
+
+<section class="panel" id="branchModule">
+
+    <div class="section-heading">
+        <div>
+            <h2>Branch Delay Slot Simulator</h2>
+            <p>
+                Understand control hazards and branch delay slot execution.
+            </p>
+        </div>
+    </div>
+
+    <div class="branch-intro">
+
+        <p>
+            <strong>Example MIPS Assembly Program</strong>
+        </p>
+
+        <pre>BEQ $t0, $t1, TARGET
+ADD $s0, $s1, $s2
+SUB $s3, $s4, $s5
+TARGET: OR $t6, $t7, $t8</pre>
+
+    </div>
+
+    <div class="controls">
+
+        <div class="field">
+
+            <label for="branchOutcome">
+                Branch Outcome
+            </label>
+
+            <select id="branchOutcome">
+
+                <option value="taken">
+                    Branch Taken
+                </option>
+
+                <option value="not-taken">
+                    Branch Not Taken
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <button
+            id="runBranchBtn"
+            class="primary-btn"
+            type="button">
+
+            Compare Branch Modes
+
+        </button>
+
+        <button
+            id="resetBranchBtn"
+            class="secondary-btn"
+            type="button">
+
+            Reset Branch Demo
+
+        </button>
+
+    </div>
+
+    <div id="branchResults"
+         class="branch-results empty-state">
+
+        Select a branch outcome and run the comparison
+        to see how the delay slot changes execution.
+
+    </div>
+
+</section>
+
+<!-- END BRANCH DELAY SLOT SIMULATOR -->
+
+        <footer>
+            <p>
+                MIPS Pipeline Hazard Simulator |
+                Computer Architecture Project
+            </p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
